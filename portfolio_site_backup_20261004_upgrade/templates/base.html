@@ -1,0 +1,30 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef5f8">
+  <meta name="description" content="{{ profile.intro|default:'Divyasri Pilla, Full Stack Developer'|striptags }}">
+  <title>{% block title %}Portfolio{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/portfolio-enhancements.css' %}">
+  <script src="{% static 'js/main.js' %}" defer></script>
+</head>
+<body>
+  <div class="page-progress" aria-hidden="true"><span></span></div>
+  <div class="preloader" aria-hidden="true"><span class="preloader-letter">{{ profile.first_name|first|upper|default:"D" }}</span><span class="preloader-name">{{ profile.first_name|default:"Divyasri" }}</span></div>
+  <div class="ambient ambient-teal" aria-hidden="true"></div><div class="ambient ambient-sky" aria-hidden="true"></div><div class="ambient ambient-tan" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <main class="site-sheet" id="home">
+    {% block content %}{% endblock %}
+  </main>
+  {% block dialogs %}{% endblock %}
+  {% include "portfolio_enhancements.html" %}
+  {% include "project_index.html" %}
+</body>
+</html>
